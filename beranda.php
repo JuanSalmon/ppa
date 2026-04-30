@@ -16,11 +16,7 @@
             --text-muted: #a0aec0;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: var(--navy);
@@ -29,7 +25,6 @@
             overflow-x: hidden;
         }
 
-        /* ── NOISE TEXTURE OVERLAY ── */
         body::before {
             content: '';
             position: fixed;
@@ -43,6 +38,7 @@
         .hero {
             position: relative;
             min-height: 100vh;
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -52,7 +48,11 @@
             overflow: hidden;
         }
 
-        /* Decorative circles */
+        .hero .scroll-hint {
+            margin-top: auto;
+            padding-top: 40px;
+        }
+
         .hero::before {
             content: '';
             position: absolute;
@@ -60,8 +60,7 @@
             height: 700px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(26,58,107,0.6) 0%, transparent 70%);
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             z-index: 0;
         }
@@ -73,8 +72,7 @@
             height: 400px;
             border-radius: 50%;
             border: 1px solid rgba(201,151,58,0.2);
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             z-index: 0;
             animation: pulse-ring 4s ease-in-out infinite;
@@ -85,7 +83,6 @@
             50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.8; }
         }
 
-        /* Floating cross icon */
         .hero-icon {
             position: relative;
             z-index: 1;
@@ -131,9 +128,7 @@
             animation: fade-up 0.8s ease 0.4s forwards;
         }
 
-        .hero h1 span {
-            color: var(--accent);
-        }
+        .hero h1 span { color: var(--accent); }
 
         .hero-sub {
             position: relative;
@@ -147,11 +142,22 @@
             animation: fade-up 0.8s ease 0.6s forwards;
         }
 
-        .btn-login {
+        /* ── TOMBOL WRAPPER: kunci center sempurna ── */
+        .btn-wrapper {
             position: relative;
             z-index: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fade-up 0.8s ease 0.8s forwards;
+        }
+
+        .btn-login {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             background: linear-gradient(135deg, var(--accent), var(--accent-light));
             color: var(--navy);
@@ -164,8 +170,6 @@
             text-decoration: none;
             transition: all 0.3s ease;
             box-shadow: 0 8px 32px rgba(201,151,58,0.35);
-            opacity: 0;
-            animation: fade-up 0.8s ease 0.8s forwards;
         }
 
         .btn-login:hover {
@@ -178,21 +182,20 @@
         .btn-login svg {
             width: 16px;
             height: 16px;
+            flex-shrink: 0;
+            display: block;
         }
 
-        /* Scroll indicator */
         .scroll-hint {
-            position: absolute;
-            bottom: 36px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            opacity: 0;
-            animation: fade-up 1s ease 1.2s forwards;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        margin-top: 48px;
+        opacity: 0;
+        animation: fade-up 1s ease 1.2s forwards;
         }
 
         .scroll-hint span {
@@ -230,8 +233,7 @@
             max-width: 200px;
         }
 
-        .section-divider::before,
-        .section-divider::after {
+        .section-divider::before {
             content: '';
             flex: 1;
             height: 1px;
@@ -239,15 +241,15 @@
         }
 
         .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
             background: linear-gradient(to left, transparent, var(--accent));
         }
 
-        .section-divider span {
-            color: var(--accent);
-            font-size: 18px;
-        }
+        .section-divider span { color: var(--accent); font-size: 18px; }
 
-        /* ── VISI MISI SECTION ── */
+        /* ── VISI MISI ── */
         .content-section {
             position: relative;
             z-index: 1;
@@ -301,10 +303,8 @@
         .card-visi::before {
             content: '';
             position: absolute;
-            top: -40px;
-            right: -40px;
-            width: 120px;
-            height: 120px;
+            top: -40px; right: -40px;
+            width: 120px; height: 120px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(201,151,58,0.12), transparent 70%);
         }
@@ -333,10 +333,7 @@
             font-weight: 300;
         }
 
-        /* Misi card spans full width */
-        .card-misi {
-            grid-column: 1 / -1;
-        }
+        .card-misi { grid-column: 1 / -1; }
 
         .misi-list {
             list-style: none;
@@ -390,9 +387,7 @@
             font-weight: 500;
         }
 
-        footer a:hover {
-            color: var(--white);
-        }
+        footer a:hover { color: var(--white); }
 
         footer .year {
             font-size: 0.75rem;
@@ -411,22 +406,28 @@
             <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="40" cy="40" r="38" stroke="#c9973a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
                 <circle cx="40" cy="40" r="30" fill="rgba(201,151,58,0.08)" stroke="#c9973a" stroke-width="1"/>
-                <!-- Cross -->
                 <rect x="36" y="18" width="8" height="44" rx="2" fill="#c9973a"/>
                 <rect x="20" y="32" width="40" height="8" rx="2" fill="#c9973a"/>
             </svg>
         </div>
+
         <div class="hero-tag">Pusat Pengembangan Anak</div>
+
         <h1>PPA IO-500<br><span>EXODUS</span></h1>
+
         <p class="hero-sub">Bertumbuh dalam Iman, Kasih, dan Karakter</p>
-        <a href="login.php" class="btn-login">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                <polyline points="10 17 15 12 10 7"/>
-                <line x1="15" y1="12" x2="3" y2="12"/>
-            </svg>
-            Masuk
-        </a>
+
+        <div class="btn-wrapper">
+            <a href="login.php" class="btn-login">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <polyline points="10 17 15 12 10 7"/>
+                    <line x1="15" y1="12" x2="3" y2="12"/>
+                </svg>
+                Masuk
+            </a>
+        </div>
+
         <div class="scroll-hint">
             <span>Scroll</span>
             <div class="scroll-line"></div>
@@ -437,25 +438,21 @@
     <section class="content-section">
         <p class="section-label">Landasan Kami</p>
         <h2 class="section-title">Visi &amp; Misi</h2>
-
         <div class="section-divider"><span>✦</span></div>
 
         <div class="cards-grid">
-            <!-- Visi -->
             <div class="card-visi">
                 <div class="card-number">01</div>
                 <div class="card-heading">Visi</div>
                 <p>Menjadi serupa dengan Kristus dalam setiap aspek kehidupan, bertumbuh sebagai pribadi yang berkarakter mulia dan penuh kasih.</p>
             </div>
 
-            <!-- Nilai -->
             <div class="card-visi">
                 <div class="card-number">02</div>
                 <div class="card-heading">Nilai Utama</div>
                 <p>Iman yang kokoh, kasih yang tulus, dan karakter yang kuat menjadi fondasi setiap anak dalam perjalanan hidup mereka bersama Tuhan.</p>
             </div>
 
-            <!-- Misi -->
             <div class="card-visi card-misi">
                 <div class="card-number">03</div>
                 <div class="card-heading">Misi</div>
