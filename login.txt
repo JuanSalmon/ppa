@@ -1,0 +1,158 @@
+<?php
+include "inc/koneksi.php";
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Login | PPA IO-500 EXODUS</title>
+  <link rel="icon" href="dist/img/PPA.PNG">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <link rel="stylesheet" href="plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+  <link rel="stylesheet" href="dist/css/adminlte.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+
+  <style>
+    body.login-page {
+      background-image: url('dist/img/b.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .login-box .card {
+      background-color: rgba(255, 255, 255, 0);
+      border-radius: 10px;
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .login-card-body {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 20px;
+      color: white;
+    }
+
+    .login-card-body input {
+      background-color: rgba(255, 255, 255, 0.5);
+      color: #000;
+    }
+
+    .login-card-body .input-group-text {
+      background-color: rgba(255, 255, 255, 0.5);
+      color: #000;
+    }
+
+    .btn-radius {
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body class="hold-transition login-page">
+  <div class="login-box">
+    <div class="card">
+      <div class="card-body login-card-body">
+        <div class="login-logo">
+          <a href="login.php">
+            <font color="white"><b>PPA IO-500 EXODUS</b></font>
+          </a>
+        </div>
+        <center>
+          <img src="dist/img/PPA.jpeg" width="180px" alt="Logo">
+          <br><br>
+        </center>
+        <form action="" method="post">
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" name="username" placeholder="Username" required>
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-user"></span></div>
+            </div>
+          </div>
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" name="sandi" placeholder="Sandi" required>
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-lock"></span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary btn-block btn-radius" name="btnLogin" title="Masuk Sistem">
+                <b>Masuk</b>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="plugins/jquery/jquery.min.js"></script>
+  <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="dist/js/adminlte.min.js"></script>
+  <script src="plugins/alert.js"></script>
+</body>
+
+</html>
+
+<?php
+if (isset($_POST['btnLogin'])) {
+  $username = trim($_POST['username']);
+  $sandi    = trim($_POST['sandi']);
+
+  // Prepared statement — aman dari SQL injection
+  $stmt = $koneksi->prepare("SELECT * FROM pengguna WHERE BINARY username = ?");
+  $stmt->bind_param("s", $username);
+  $stmt->execute();
+  $result     = $stmt->get_result();
+  $data_login = $result->fetch_assoc();
+  $stmt->close();
+
+  // Cek user ditemukan & password cocok
+  // Jika password sudah di-hash pakai password_hash(), gunakan:
+  //   password_verify($sandi, $data_login['sandi'])
+  // Sementara ini masih plaintext comparison:
+  $login_valid = $data_login && ($data_login['sandi'] === $sandi);
+
+  if ($login_valid) {
+    session_start();
+    $_SESSION["ses_id"]       = $data_login["id_pengguna"];
+    $_SESSION["ses_nama"]     = $data_login["nama"];
+    $_SESSION["ses_username"] = $data_login["username"];
+    $_SESSION["ses_password"] = $data_login["sandi"];
+    $_SESSION["ses_level"]    = $data_login["level"];
+
+    echo "<script>
+      Swal.fire({
+        title: 'Login Berhasil',
+        icon: 'success',
+        timer: 1000,
+        timerProgressBar: true,
+        showConfirmButton: false
+      }).then(() => {
+        window.location = 'index.php';
+      });
+    </script>";
+  } else {
+    echo "<script>
+      Swal.fire({
+        title: 'Login Gagal',
+        text: 'Username atau sandi salah.',
+        icon: 'error',
+        timer: 1500,
+        timerProgressBar: true,
+        showConfirmButton: false
+      }).then(() => {
+        window.location = 'login.php';
+      });
+    </script>";
+  }
+}
+?>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda | PPA IO-500 EXODUS</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .hero {
+            background-color: #007bff;
+            color: white;
+            padding: 29px 20px;
+            text-align: center;
+        }
+
+        .visi-misi {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            margin-left: 60px;
+            min-height: 60vh;
+            width: 90%;
+            position: relative;       
+         }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 18px 0;
+            text-align: center;
+            margin-top: 35px;
+        }
+        .btn-login {
+    background-color: #007bff; /* hijau */
+    color: white;
+    padding: 11px 40px;
+    border-radius: 28px;
+    font-weight: bold;
+    transition: 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: 1px solid white;   /* garis pinggir putih */
+}
+
+.btn-login:hover {
+    background-color:rgb(255, 255, 255);
+    color: #007bff;
+    border: 1px solid blue;   /* garis pinggir putih */
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Hero Section -->
+    <div class="hero">
+        <h1>Selamat Datang di PPA IO-500 EXODUS</h1>
+        <!-- <p>Pelayanan Prima Untuk Semua</p> -->
+        <a href="login.php" class="btn btn-login">Login</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="visi-misi">
+            <h1 class="text-center">Visi & Misi</h1>
+            <hr>
+            <h2>Visi</h2>
+            <p>
+                     MENJADI SERUPA DENGAN KRISTUS
+            </p>
+
+            <h2>Misi</h2>
+            <ul>
+                <li>MENGASIHI TUHAN DENGAN BERIBADAH, MELAYANI, DAN BERSAKSI</li>
+                <li>SEHAT DAN TUMBUH SECARA JASMANI DAN ROHANI</li>
+                <li>CERDAS, BERKREATIF, BERINOVATIF DAN TIDAK MUDAH MENYERAH </li>
+                <li>MEGASIHI DIRIKU, SESAMA DAN LINGKUNGANKU.</li>
+             
+
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div>
+            Copyright &copy;
+            <a target="_blank" href="https://www.instagram.com/dhynluin_?igsh=dDBsaGN5YW4wM2s=">
+                <strong> Dinda</strong>
+            </a>
+            All rights reserved.
+        </div>
+        <b>Created 2025</b>
+    </footer>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+</body>
+
+</html>
