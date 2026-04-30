@@ -48,11 +48,6 @@
             overflow: hidden;
         }
 
-        .hero .scroll-hint {
-            margin-top: auto;
-            padding-top: 40px;
-        }
-
         .hero::before {
             content: '';
             position: absolute;
@@ -142,19 +137,9 @@
             animation: fade-up 0.8s ease 0.6s forwards;
         }
 
-        /* ── TOMBOL WRAPPER: kunci center sempurna ── */
-        .btn-wrapper {
+        .btn-login {
             position: relative;
             z-index: 1;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            animation: fade-up 0.8s ease 0.8s forwards;
-        }
-
-        .btn-login {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -170,6 +155,8 @@
             text-decoration: none;
             transition: all 0.3s ease;
             box-shadow: 0 8px 32px rgba(201,151,58,0.35);
+            opacity: 0;
+            animation: fade-up 0.8s ease 0.8s forwards;
         }
 
         .btn-login:hover {
@@ -187,15 +174,16 @@
         }
 
         .scroll-hint {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        margin-top: 48px;
-        opacity: 0;
-        animation: fade-up 1s ease 1.2s forwards;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 40px;
+            opacity: 0;
+            animation: fade-up 1s ease 1.2s forwards;
         }
 
         .scroll-hint span {
@@ -417,16 +405,14 @@
 
         <p class="hero-sub">Bertumbuh dalam Iman, Kasih, dan Karakter</p>
 
-        <div class="btn-wrapper">
-            <a href="login.php" class="btn-login">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                    <polyline points="10 17 15 12 10 7"/>
-                    <line x1="15" y1="12" x2="3" y2="12"/>
-                </svg>
-                Masuk
-            </a>
-        </div>
+        <a href="login.php" class="btn-login">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            Masuk
+        </a>
 
         <div class="scroll-hint">
             <span>Scroll</span>
